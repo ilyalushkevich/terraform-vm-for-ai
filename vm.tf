@@ -25,6 +25,10 @@ resource "yandex_compute_instance" "vm" {
     }
   }
 
+  lifecycle {
+    ignore_changes = [boot_disk[0].initialize_params[0].image_id]
+  }
+
   network_interface {
     nat       = true
     subnet_id = var.vpc_subnet_id
